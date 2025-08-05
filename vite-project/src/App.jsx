@@ -1,9 +1,9 @@
-import React from 'react';
-import reactLogo from './assets/react.svg';
-import viteLogo from '/vite.svg';
+import { Component } from 'react';
 import './App.css';
+import Header from './components/Header/Header';
+import Main from './components/Main/Main';
 
-class App extends React.Component {
+class App extends Component {
   /*constructor(props) {
     super(props);
     this.state = {
@@ -12,26 +12,28 @@ class App extends React.Component {
   }*/
   state = {
     count: 0,
+    movies: ['Gladiator', 'Garry Potter', 'Lord Of The Rings'],
   };
-
+  name = 'John';
+  getName() {
+    return this.name;
+  }
   render() {
     return (
-      <> 
-       <div>
-          <a href='https://vite.dev' target='_blank'>
-            <img src={viteLogo} className='logo' alt='Vite logo' />
-          </a>
-          <a href='https://react.dev' target='_blank'>
-            <img src={reactLogo} className='logo react' alt='React logo' />
-          </a>
-        </div>
-        <h1>Vite + React</h1>
+      <>
         <div className='card'>
           <button
             onClick={() => this.setState({ count: this.state.count + 1 })}
           >
             count is {this.state.count}
           </button>
+          <Header
+            count={this.state.count}
+            movies={this.state.movies}
+            name='Bill'
+            show={this.getName}
+          />
+          <Main show={this.getName} />
           <p>
             Edit <code>src/App.jsx</code> and save to test HMR
           </p>
